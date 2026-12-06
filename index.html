@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practice mini shop with a working cart and a demo checkout.">
+  <title>Mini Shop - Anu Dharshini B</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#catalogue">Mini Shop</a>
+      <a class="cart-link" href="#cart">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="catalogue" aria-labelledby="catalogue-title">
+      <h1 id="catalogue-title">Products</h1>
+      <p class="demo-note">Practice project: all products and prices are made up.</p>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" data-category="all" aria-pressed="true" class="active">All</button>
+        <button type="button" data-category="Stationery" aria-pressed="false">Stationery</button>
+        <button type="button" data-category="Accessories" aria-pressed="false">Accessories</button>
+        <button type="button" data-category="Home" aria-pressed="false">Home</button>
+      </div>
+      <ul id="products" class="products"></ul>
+    </section>
+
+    <aside id="cart" class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart</h2>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="empty" class="empty">Your cart is empty. Add something from the products.</p>
+
+      <div id="cart-body" hidden>
+        <table>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Total</th><th scope="col"><span class="sr-only">Remove</span></th></tr>
+          </thead>
+          <tbody id="cart-rows"></tbody>
+        </table>
+
+        <dl class="summary">
+          <div><dt>Items</dt><dd id="items">0</dd></div>
+          <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div><dt>Delivery</dt><dd id="delivery"></dd></div>
+          <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+        <p id="delivery-hint" class="hint"></p>
+      </div>
+
+      <button type="button" id="checkout" class="primary" disabled>Checkout preview</button>
+    </aside>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Order preview</h2>
+    <p class="banner">Demonstration only. No payment is taken and no order is placed.</p>
+    <ul id="dialog-items" class="dialog-items"></ul>
+    <dl class="summary">
+      <div><dt>Subtotal</dt><dd id="d-subtotal"></dd></div>
+      <div><dt>Delivery</dt><dd id="d-delivery"></dd></div>
+      <div class="grand"><dt>Total</dt><dd id="d-total"></dd></div>
+    </dl>
+    <div class="dialog-actions">
+      <button type="button" id="close" class="secondary">Close</button>
+      <button type="button" id="confirm" class="primary">Finish demo order</button>
+    </div>
+  </dialog>
+</body>
+</html>
